@@ -5,5 +5,5 @@
   * Closed figures bounded by line segments, quadratics, cubics, conic sections. All the boolean operations (which operate on the boundary representation: very complex).
 
 Text Rendering using Signed Distance Fields on the GPU:
-* [GLyphy](https://github.com/behdad/glyphy) is a signed-distance-field (SDF) text renderer using OpenGL ES2 shading language. [video](http://vimeo.com/behdad/glyphy) High quality, not using texture sampling.
+* [GLyphy](https://github.com/behdad/glyphy) is a signed-distance-field (SDF) text renderer using OpenGL ES2 shading language. [video](http://vimeo.com/behdad/glyphy) High quality, not using texture sampling. Glyph boundaries approximated by arc segments (not line segments).
 * The most well known technique is to sample the SDF as a texture. [original paper](https://steamcdn-a.akamaihd.net/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf)
