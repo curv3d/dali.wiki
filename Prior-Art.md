@@ -4,10 +4,14 @@
 * [Skia](https://skia.org/) : Backends for CPU, OpenGL, Metal. WASM. Mature, production quality, full-featured.
   * Closed figures bounded by line segments, quadratics, cubics, conic sections. All the boolean operations (which operate on the boundary representation: very complex).
 
-Text Rendering using Signed Distance Fields on the GPU:
-* [GLyphy](https://github.com/behdad/glyphy) is a signed-distance-field (SDF) text renderer using OpenGL ES2 shading language. [video](http://vimeo.com/behdad/glyphy) High quality, not using texture sampling. Glyph boundaries approximated by arc segments (not line segments).
-* The most well known technique is to sample the SDF as a texture. [original paper](https://steamcdn-a.akamaihd.net/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf)
-* using ASDF data structure (Friskin)
+Text Rendering using Signed Distance Fields:
+* The most well known technique is to sample the SDF as a texture. [Original paper](https://steamcdn-a.akamaihd.net/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf).
+  * Skia uses this technique. [Practical analytic 2D signed distance field generation](https://dl.acm.org/doi/10.1145/2897839.2927417)
+  * Qt uses this technique.
+* [GLyphy](https://github.com/behdad/glyphy) is a signed-distance-field (SDF) text renderer using OpenGL ES2 shading language. [Video](http://vimeo.com/behdad/glyphy). High quality, not using texture sampling. Glyph boundaries approximated by arc segments (not line segments).
+* using Adaptively Sampled Distance Fields (Friskin)
+  * [A New Framework for Representing, Rendering, Editing, and Animating Type](http://ronaldperry.org/SaffronTechDocs/Saffron_Paper_SIGGRAPH_Submission.pdf) 2002, from the [Saffron project](http://ronaldperry.org/SaffronTechDocs/).
+  * [Nitro (Saffron successor) outperforms FreeType with much simpler code](http://ronaldperry.org/SaffronTechDocs/Nitro_Versus_FreeType.pdf) 2014.
 
 3D Graphics Engine using Signed Distance Fields (Open Source):
 * Curv
