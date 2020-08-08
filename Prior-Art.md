@@ -3,6 +3,7 @@
 * [Pathfinder 3](https://github.com/servo/pathfinder) : A fast, practical, GPU-based rasterizer for fonts and vector graphics. Under development. [A Look at Pathfinder](https://nical.github.io/posts/a-look-at-pathfinder.html) (May 2019)
 * [Skia](https://skia.org/) : Backends for CPU, OpenGL, Metal. WASM. Mature, production quality, full-featured.
   * Closed figures bounded by line segments, quadratics, cubics, conic sections. All the boolean operations (which operate on the boundary representation: very complex).
+* [GPU Text Rendering with Vector Textures](http://wdobbie.com/post/gpu-text-rendering-with-vector-textures/)
 
 Text Rendering using Signed Distance Fields:
 * The most well known technique is to sample the SDF as a texture. [Original paper](https://steamcdn-a.akamaihd.net/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf).
