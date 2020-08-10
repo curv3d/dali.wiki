@@ -38,5 +38,6 @@ The design space (implementation alternatives):
     * [Piet-GPU progress report, 2020 June 1](https://raphlinus.github.io/rust/graphics/gpu/2020/06/01/piet-gpu-progress.html).
       A still older design.
 
-I want to base Dali on the Piet-GPU architecture. It uses compute shaders, and optimizing a compute pipeline relies on advanced features that are not widely available. CUDA has the best compute API, but doesn't render, and is proprietary and only runs on nVidia hardware. Vulkan is second tier for compute, and some of the needed features are quite new and probably not available everywhere. WebGPU is third tier. Building on WebGPU means we initially won't be able to optimize as heavily as with Vulkan, but the situation may improve over time.
-    * 
+I want to use Piet-GPU as the starting point for the Dali architecture. It's not the same as Piet because:
+ * Dali has a much richer graphics model.
+ * Piet and Dali use compute shaders, and optimizing a compute pipeline relies on advanced features that are not widely available. CUDA has the best compute API, but doesn't render, and is proprietary and only runs on nVidia hardware. Vulkan (used by Piet) is second tier for compute, and some of the needed features are quite new and probably not available everywhere. WebGPU is third tier. Building on WebGPU means we initially won't be able to optimize as heavily as with Vulkan, but the situation should improve over time.
