@@ -5,6 +5,10 @@
   * It's an immediate mode API that renders back to front. Overdraw makes it slower than newer designs (Pathfinder and Piet).
   * Closed figures bounded by line segments, quadratics, cubics, conic sections. All the boolean operations (which operate on the boundary representation: very complex).
 * [GPU Text Rendering with Vector Textures](http://wdobbie.com/post/gpu-text-rendering-with-vector-textures/)
+* [Massively-Parallel Vector Graphics](http://w3.impa.br/~diego/projects/GanEtAl14/) 2014. Inspired Piet.
+  Supports _non-affine transformations_, a requirement for Dali.
+* [Random Access Vector Graphics](http://hhoppe.com/proj/ravg/) 2008.
+  Has "the ability to map vector graphics onto arbitrary surfaces, or under arbitrary deformations" -- requirements for Dali.
 
 Text Rendering using Signed Distance Fields:
 * The most well known technique is to sample the SDF as a texture. [Original paper](https://steamcdn-a.akamaihd.net/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf).
