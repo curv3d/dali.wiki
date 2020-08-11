@@ -17,7 +17,7 @@ An ideal implementation has:
  * simple code
 
 The design space (implementation alternatives):
- * Preprocess the glyphs into a volumetric representation:
+1. Preprocess the glyphs into a volumetric representation:
     * A single SDF texture has quality problems: rounded corners. Nobody does this anymore.
     * [MSDF](https://github.com/Chlumsky/msdfgen): Delegates hard work to the MSDFgen library.
       Looks like a fast path to first working demo, doesn't require compute shaders, but doesn't
@@ -26,18 +26,40 @@ The design space (implementation alternatives):
       Absent the patented specifics, the general idea is a hierarchical sampled SDF data structure.
       * Other hierarchical sampled SDF structures: VDB, mipmap
     * [Vector textures](http://wdobbie.com/post/gpu-text-rendering-with-vector-textures/)
-  * Pathfinder ideas:
-    * [Pathfinder 1, as of 2017](https://pcwalton.github.io/2017/02/14/pathfinder.html)
-    * [A look at Pathfinder, May 2019](https://nical.github.io/posts/a-look-at-pathfinder.html)
-  * Piet-GPU ideas:
-    * [github repo](https://github.com/linebender/piet-gpu)
-    * [Fast 2D rendering on GPU, 2020 June 13](https://raphlinus.github.io/rust/graphics/gpu/2020/06/13/fast-2d-rendering.html).
-      "This is the architecture to beat." Supports signed distance fields. Overview only, code in repo.
-    * [A sort-middle architecture for 2D graphics, 2020 June 12](https://raphlinus.github.io/rust/graphics/gpu/2020/06/12/sort-middle.html).
-      This is an older design.
-    * [Piet-GPU progress report, 2020 June 1](https://raphlinus.github.io/rust/graphics/gpu/2020/06/01/piet-gpu-progress.html).
-      A still older design.
+2. Minimal preprocessing. Do everything on the GPU.
+   * Pathfinder ideas:
+     * [Pathfinder 1, as of 2017](https://pcwalton.github.io/2017/02/14/pathfinder.html)
+     * [A look at Pathfinder, May 2019](https://nical.github.io/posts/a-look-at-pathfinder.html)
+       * Paths are split into tiles on the CPU.
+       * Mask tiles are rendered in a float texture on the GPU.
+       * Solid tiles, which were detected during the tiling phase, are rendered into the destination color target.
+       * Mask tiles are composited into the color target, reading from the mask tiles that were rendered in the float texture.
 
-I want to use Piet-GPU as the starting point for the Dali architecture. It's not the same as Piet because:
- * Dali has a much richer graphics model.
- * Piet and Dali use compute shaders, and optimizing a compute pipeline relies on advanced features that are not widely available. CUDA has the best compute API, but doesn't render, and is proprietary and only runs on nVidia hardware. Vulkan (used by Piet) is second tier for compute, and some of the needed features are quite new and probably not available everywhere. WebGPU is third tier. Building on WebGPU means we initially won't be able to optimize as heavily as with Vulkan, but the situation should improve over time.
+       Mask tiles may be rendered in any order. Constructing the float textures is a separate phase from compositing,
+       and the float textures could be generated in other ways, such as using 2D distance fields.
+
+     * [Alternatives to Pathfinder 3](https://github.com/servo/pathfinder/wiki/Related-approaches)
+       -- includes abandoned ideas from Pathfinder 1 & 2.
+   * Piet-GPU ideas:
+     * [github repo](https://github.com/linebender/piet-gpu)
+     * [Fast 2D rendering on GPU, 2020 June 13](https://raphlinus.github.io/rust/graphics/gpu/2020/06/13/fast-2d-rendering.html).
+       "This is the architecture to beat." Supports signed distance fields. Overview only, code in repo.
+     * [A sort-middle architecture for 2D graphics, 2020 June 12](https://raphlinus.github.io/rust/graphics/gpu/2020/06/12/sort-middle.html).
+       This is an older design.
+     * [Piet-GPU progress report, 2020 June 1](https://raphlinus.github.io/rust/graphics/gpu/2020/06/01/piet-gpu-progress.html).
+       A still older design.
+
+I want to use Piet-GPU as the starting point for the Dali architecture.
+This means:
+ * Do all the rendering on the GPU. SVG and font paths are rendered using the Piet design.
+ * Use a pipeline of compute shaders, again inspired by Piet, but Dali has a more complex
+   design due to the richer graphics model.
+ * Piet uses Vulkan, which has a richer set of features for optimizing compute pipelines
+   than WebGPU. So Dali will diverge from Piet where it uses Vulkan-only features.
+
+The Pathfinder "Related approaches" page rejects compute shaders, because:
+ * "More limited hardware compatibility." For Dali, this is a consequence of using WebGPU.
+ * "Harder to fit into traditional GPU pipelines like WebRender and game engines."
+   Dali wants to be a general purpose render engine, supporting a range of rendering techniques
+   in a single engine. So I consider this a warning that there is work to do.
+
