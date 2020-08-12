@@ -5,10 +5,14 @@
   * It's an immediate mode API that renders back to front. Overdraw makes it slower than newer designs (Pathfinder and Piet).
   * Closed figures bounded by line segments, quadratics, cubics, conic sections. All the boolean operations (which operate on the boundary representation: very complex).
 * [GPU Text Rendering with Vector Textures](http://wdobbie.com/post/gpu-text-rendering-with-vector-textures/)
-* [Massively-Parallel Vector Graphics](http://w3.impa.br/~diego/projects/GanEtAl14/) 2014. Inspired Piet.
-  Supports _non-affine transformations_, a requirement for Dali.
+* [Massively-Parallel Vector Graphics](http://w3.impa.br/~diego/projects/GanEtAl14/) 2014. Open source.
+  1. Preprocessing on the GPU creates a "shortcut tree" (quadtree), fast enough for dynamic graphics.
+     This structure allows random access to sample* colours, supporting non-affine transformations.
+     (*)Multiple samples per pixel.
+  2. Rendering phase.
 * [Random Access Vector Graphics](http://hhoppe.com/proj/ravg/) 2008.
-  Has "the ability to map vector graphics onto arbitrary surfaces, or under arbitrary deformations" -- requirements for Dali.
+  1. Preprocessing on the CPU creates a "vector texture" (a 2D grid, each cell contains the primitives that affect the pixels in that cell). This is costly, prevents animation.
+  2. A fragment shader maps [x,y] coords to pixel colours (random access). Which supports non-affine transformations.
 
 Text Rendering using Signed Distance Fields:
 * The most well known technique is to sample the SDF as a texture. [Original paper](https://steamcdn-a.akamaihd.net/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf).
