@@ -1,8 +1,18 @@
-2D Vector Graphics on a GPU:
-* [piet-gpu](https://github.com/linebender/piet-gpu) : [Fast 2D rendering on GPU](https://raphlinus.github.io/rust/graphics/gpu/2020/06/13/fast-2d-rendering.html) by Raph Levien. A new, experimental architecture for fast 2D path rendering on modern GPUs.
-* [Pathfinder 3](https://github.com/servo/pathfinder) : A fast, practical, GPU-based rasterizer for fonts and vector graphics. Under development. [A Look at Pathfinder](https://nical.github.io/posts/a-look-at-pathfinder.html) (May 2019)
+## 2D Vector Graphics on a GPU
+* [Piet](https://github.com/linebender/piet-gpu) : [Fast 2D rendering on GPU](https://raphlinus.github.io/rust/graphics/gpu/2020/06/13/fast-2d-rendering.html). Fastest architecture for path rendering on modern GPUs.
+* [Pathfinder 3](https://github.com/servo/pathfinder) :
+  [A Look at Pathfinder](https://nical.github.io/posts/a-look-at-pathfinder.html) (May 2019).
+  [Related approaches](https://github.com/servo/pathfinder/wiki/Related-approaches).
+   * Paths are split into tiles on the CPU.
+   * Mask tiles are rendered in a float texture on the GPU. No compute shaders.
+   * Solid tiles, which were detected during the tiling phase, are rendered into the destination color target.
+   * Mask tiles are composited into the color target, reading from the mask tiles that were rendered in the float texture.
+
+  Mask tiles may be rendered in any order. Constructing the float textures is a separate phase from compositing,
+  and the float textures could be generated in other ways, such as using 2D distance fields.
+
 * [Skia](https://skia.org/) : Backends for CPU, OpenGL, Metal. WASM. Mature, production quality, full-featured.
-  * It's an immediate mode API that renders back to front. Overdraw makes it slower than newer designs (Pathfinder and Piet).
+  * Immediate mode API that renders back to front. Overdraw makes it slower than newer designs (Pathfinder and Piet).
   * Closed figures bounded by line segments, quadratics, cubics, conic sections. All the boolean operations (which operate on the boundary representation: very complex).
 * [GPU Text Rendering with Vector Textures](http://wdobbie.com/post/gpu-text-rendering-with-vector-textures/). 2016, WebGL.
 * [Massively-Parallel Vector Graphics](http://w3.impa.br/~diego/projects/GanEtAl14/) 2014. Open source.
@@ -22,7 +32,11 @@
    * Compositions: an arrangement of Rasters on Layers
    * Stylings: rendering instructions for each Layer in a Composition
 
-Text Rendering using Signed Distance Fields:
+  Extensible rendering model.
+  The pipeline rasterizes paths, builds a scene graph of where paths appear on layers, and encodes how each layer is rendered.
+  These inputs are passed to a fast tile-based renderer that is a “virtual machine” for rendering vector graphics, blending layers, applying masks, etc.
+
+## Text Rendering using Signed Distance Fields
 * The most well known technique is to sample the SDF as a texture. [Original paper](https://steamcdn-a.akamaihd.net/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf).
   * Skia uses this technique. [Practical analytic 2D signed distance field generation](https://dl.acm.org/doi/10.1145/2897839.2927417)
   * Qt uses this technique.
@@ -31,10 +45,12 @@ Text Rendering using Signed Distance Fields:
   * [A New Framework for Representing, Rendering, Editing, and Animating Type](http://ronaldperry.org/SaffronTechDocs/Saffron_Paper_SIGGRAPH_Submission.pdf) 2002, from the [Saffron project](http://ronaldperry.org/SaffronTechDocs/).
   * [Nitro (Saffron successor) outperforms FreeType with much simpler code](http://ronaldperry.org/SaffronTechDocs/Nitro_Versus_FreeType.pdf) 2014.
 
-3D Graphics Engine using Signed Distance Fields (Open Source):
+## 3D Graphics Engines using Signed Distance Fields
+Open Source:
 * Curv
+* Matt Keeter
 * mTec
 
-3D Graphics Engine using Signed Distance Fields (Commercial):
+Commercial:
 * [Unbound](https://www.unbound.io)
 * Dreams
