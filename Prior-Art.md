@@ -16,6 +16,11 @@
 * [Efficient GPU Path Rendering Using Scanline Rasterization](http://kunzhou.net/zjugaps/pathrendering/GPUpathrendering.pdf) 2016.
   Almost as fast as Piet. "Even if the precomputation cost of vector textures is disregarded, supporting random sample access necessitates a data  structure querying  cost  at  each  sample,  whereas  our method does not have such a cost for span-covered samples. In addition, the underlying data structure can have significant variation in the query cost among different texture locations, which leads to poor load-balancing on the wide SIMD threads of modern GPUs."
 * [Spinel](https://fuchsia.googlesource.com/fuchsia/+/refs/heads/master/src/graphics/lib/compute/spinel/). Vulkan 1.1 only, fast.
+  Data structures:
+   * Paths: first-class standalone objects
+   * Rasters: transformed-to-screen-space rasterized Paths
+   * Compositions: an arrangement of Rasters on Layers
+   * Stylings: rendering instructions for each Layer in a Composition
 
 Text Rendering using Signed Distance Fields:
 * The most well known technique is to sample the SDF as a texture. [Original paper](https://steamcdn-a.akamaihd.net/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf).
