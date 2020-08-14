@@ -10,12 +10,27 @@ Text rendering for Demo 1. Goals:
   * affine transformations
   * fisheye lens transformation (might be useful for a ZUI)
 
-An ideal implementation has:
- * low latency: avoids expensive preprocessing on the CPU before text rendering can begin
- * high speed
- * high quality at all zoom scales: accurate outlines with sharp corners, subpixel antialiasing
- * simple code
+An ideal text rendering implementation has:
+1. *Flexibility*: Full support for SDF semantics. Exact and mitred distance fields, accurate in a relatively
+   wide region around the contour. Gradients.
+2. *Performance*: High rendering speed.
+   Low latency: avoids expensive preprocessing on the CPU before text rendering can begin.
+3. *Quality*: High quality at all zoom scales: accurate outlines with sharp corners, subpixel antialiasing.
+4. *Portability*: Runs on all currently used hardware and operating environments.
+5. *Simplicity*: Simple code.
 
+No real implementation matches this ideal. There are tradeoffs among the goals. For this project:
+ * Flexibility is paramount. It's the main purpose of the Dali project.
+ * Rendering speed and quality are important.
+ * We can accept an expensive pre-processing step to convert a font
+   into a more efficient data structure.
+ * Simplicity is bought by only targetting generic WebGPU, at the expense of the performance
+   that could be obtained by targetting Vulkan, DX12 and Metal, with separate performance
+   profiles and parameters for each GPU vendor + architecture.
+* We get portability to all operating environments (including to WASM and web browsers) by targeting WebGPU,
+  at the cost of supporting only modern GPU hardware.
+
+-----------------------
 The design space (implementation alternatives):
 1. Preprocess the glyphs into a volumetric representation:
     * A single SDF texture has quality problems: rounded corners. Nobody does this anymore.
