@@ -70,7 +70,8 @@ glows and drop shadows.
     Constructing a vector texture is expensive, but unlike an SDF texture it isn't resolution dependent.
   * [GLyphy](https://github.com/behdad/glyphy) 2010. [Video](http://vimeo.com/behdad/glyphy). OpenGL ES2.
     Glyph boundaries approximated by arc segments.
-* Adaptively Sampled Distance Fields [Frisken 2000] (proprietary and patented)
+* [Adaptively Sampled Distance Fields](https://graphics.stanford.edu/courses/cs468-03-fall/Papers/frisken00adaptively.pdf)
+  [Frisken 2000] (proprietary and patented)
   * Uses an octtree or quadtree to represent a sampled SDF: higher resolution and more tree levels where the rate of change is higher (eg near corners). Saffron adds patented extensions: a biquadratic approximation of the sampled distance field and an explicit representation of the distance field around sharp corners. This combination reduces the lookup and storage cost by using multiple cell types.
   * [A New Framework for Representing, Rendering, Editing, and Animating Type](http://ronaldperry.org/SaffronTechDocs/Saffron_Paper_SIGGRAPH_Submission.pdf) 2002, from the [Saffron project](http://ronaldperry.org/SaffronTechDocs/).
   * [Nitro (Saffron successor) on GPU outperforms FreeType on CPU with much simpler code](http://ronaldperry.org/SaffronTechDocs/Nitro_Versus_FreeType.pdf) 2014.
