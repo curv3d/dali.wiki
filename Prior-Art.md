@@ -60,14 +60,16 @@ glows and drop shadows.
   * A simple SDF texture is limited by the sampling resolution in how accurately it can reproduce the underlying SDF.
     Scaling the SDF beyond the Nyquist frequency results in artifacts like rounded corners.
   * [Multi-channel Signed Distance Fields](https://github.com/Chlumsky/msdfgen)
-    eliminate most artifacts, but some remain.
+    eliminate most artifacts, but some remain. Constructing the SDF texture is more expensive.
 * Vector Textures: An OpenType font glyph is an outline made of line segments and Bezier splines.
   A vector texture is a map from pixel coordinates to the outline segments closest to the pixel,
   and can reconstruct an SDF on the fly.
   * [Real-time texture-mapped vector glyphs](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.154.9948) [Qin 2006].
     Supports mitering and embossing by providing an accurate distance field in a relatively wide region around the contour.
-    Supports exact _and_ mitred distance fields.
-  * [GLyphy](https://github.com/behdad/glyphy) 2010. [Video](http://vimeo.com/behdad/glyphy). OpenGL ES2. Glyph boundaries approximated by arc segments.
+    Supports exact _and_ mitred distance fields, and gradients.
+    Constructing a vector texture is expensive, but unlike an SDF texture it isn't resolution dependent.
+  * [GLyphy](https://github.com/behdad/glyphy) 2010. [Video](http://vimeo.com/behdad/glyphy). OpenGL ES2.
+    Glyph boundaries approximated by arc segments.
 * Adaptively Sampled Distance Fields [Frisken 2000] (proprietary and patented)
   * Uses an octtree or quadtree to represent a sampled SDF: higher resolution and more tree levels where the rate of change is higher (eg near corners). Saffron extends ADFs with a biquadratic approximation of the sampled distance field [Frisken et al. 2005] and an explicit representation of the distance field around sharp corners [Perry and Frisken 2005; Frisken and Perry 2004, among several other patents]. Combining explicit corners and biquadratic interpolation reduces the lookup and storage cost by using multiple cell types.
   * [A New Framework for Representing, Rendering, Editing, and Animating Type](http://ronaldperry.org/SaffronTechDocs/Saffron_Paper_SIGGRAPH_Submission.pdf) 2002, from the [Saffron project](http://ronaldperry.org/SaffronTechDocs/).
