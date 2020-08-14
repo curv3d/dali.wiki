@@ -37,9 +37,19 @@
   These inputs are passed to a fast tile-based renderer that is a “virtual machine” for rendering vector graphics, blending layers, applying masks, etc.
 
 ## Text Rendering using Signed Distance Fields
-* The most well known technique is to sample the SDF as a texture. [Original paper](https://steamcdn-a.akamaihd.net/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf).
-  * Skia uses this technique. [Practical analytic 2D signed distance field generation](https://dl.acm.org/doi/10.1145/2897839.2927417)
-  * Qt uses this technique.
+* The most well known technique is to sample the SDF as a texture.
+  [Original paper](https://steamcdn-a.akamaihd.net/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf).
+  Given an SDF texture, rendering is very fast, and you can use SDF operations to dynamically add special effects,
+  like outlining, varying the font weight, glows and drop shadows.
+  * [Practical analytic 2D signed distance field generation](https://dl.acm.org/doi/10.1145/2897839.2927417) 2016.
+    [Extended abstract](https://sci-hub.tw/10.1145/2897839.2927417).
+    Instead of computing the distance from each sample pixel to the pixels in the rasterized path,
+    this technique computes the true distance. Used by Skia.
+  * [Qt uses SDF textures.](https://www.qt.io/blog/2011/07/15/text-rendering-in-the-qml-scene-graph)
+  * A simple SDF texture is limited by the sampling resolution in how accurately it can reproduce the underlying SDF.
+    Scaling the SDF beyond the Nyquist frequency results in artifacts like rounded corners.
+  * [Multi-channel Signed Distance Fields](https://github.com/Chlumsky/msdfgen)
+    eliminate most artifacts, but some remain.
 * [GLyphy](https://github.com/behdad/glyphy) is a signed-distance-field (SDF) text renderer using OpenGL ES2 shading language. [Video](http://vimeo.com/behdad/glyphy). High quality, not using texture sampling. Glyph boundaries approximated by arc segments (not line segments).
 * using Adaptively Sampled Distance Fields (Friskin)
   * [A New Framework for Representing, Rendering, Editing, and Animating Type](http://ronaldperry.org/SaffronTechDocs/Saffron_Paper_SIGGRAPH_Submission.pdf) 2002, from the [Saffron project](http://ronaldperry.org/SaffronTechDocs/).
