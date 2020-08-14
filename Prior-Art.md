@@ -47,7 +47,7 @@ glows and drop shadows.
 [Emboldening requires a mitred SDF, glows require a rounded SDF. ???]
 * The most well known technique is to sample the SDF as a texture.
   [Original paper](https://steamcdn-a.akamaihd.net/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf).
-  Given an SDF texture, rendering is very fast.
+  Rendering is very fast.
   * [Practical analytic 2D signed distance field generation](https://dl.acm.org/doi/10.1145/2897839.2927417) 2016.
     [Extended abstract](https://sci-hub.tw/10.1145/2897839.2927417).
     Instead of computing the distance from each sample pixel to the pixels in the rasterized path,
@@ -61,7 +61,11 @@ glows and drop shadows.
     Scaling the SDF beyond the Nyquist frequency results in artifacts like rounded corners.
   * [Multi-channel Signed Distance Fields](https://github.com/Chlumsky/msdfgen)
     eliminate most artifacts, but some remain.
-* [GLyphy](https://github.com/behdad/glyphy) is a signed-distance-field (SDF) text renderer using OpenGL ES2 shading language. [Video](http://vimeo.com/behdad/glyphy). High quality, not using SDF textures. Glyph boundaries approximated by arc segments (not line segments).
+* Vector Textures: An OpenType font glyph is an outline made of line segments and Bezier splines.
+  A vector texture is a map from pixel coordinates to the outline segments closest to the pixel,
+  and can be used to reconstruct an SDF, in the GPU during text rendering.
+  * [Real-time texturemapped vector glyphs](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.154.9948) 2006.
+  * [GLyphy](https://github.com/behdad/glyphy) is a signed-distance-field (SDF) text renderer using OpenGL ES2 shading language. [Video](http://vimeo.com/behdad/glyphy). High quality, not using SDF textures. Glyph boundaries approximated by arc segments (not line segments).
 * Adaptively Sampled Distance Fields (proprietary and patented)
   * [A New Framework for Representing, Rendering, Editing, and Animating Type](http://ronaldperry.org/SaffronTechDocs/Saffron_Paper_SIGGRAPH_Submission.pdf) 2002, from the [Saffron project](http://ronaldperry.org/SaffronTechDocs/).
   * [Nitro (Saffron successor) on GPU outperforms FreeType on CPU with much simpler code](http://ronaldperry.org/SaffronTechDocs/Nitro_Versus_FreeType.pdf) 2014.
