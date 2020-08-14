@@ -54,14 +54,14 @@
     Scaling the SDF beyond the Nyquist frequency results in artifacts like rounded corners.
   * [Multi-channel Signed Distance Fields](https://github.com/Chlumsky/msdfgen)
     eliminate most artifacts, but some remain.
-* [GLyphy](https://github.com/behdad/glyphy) is a signed-distance-field (SDF) text renderer using OpenGL ES2 shading language. [Video](http://vimeo.com/behdad/glyphy). High quality, not using texture sampling. Glyph boundaries approximated by arc segments (not line segments).
-* using Adaptively Sampled Distance Fields (Friskin)
+* [GLyphy](https://github.com/behdad/glyphy) is a signed-distance-field (SDF) text renderer using OpenGL ES2 shading language. [Video](http://vimeo.com/behdad/glyphy). High quality, not using SDF textures. Glyph boundaries approximated by arc segments (not line segments).
+* Adaptively Sampled Distance Fields (proprietary and patented)
   * [A New Framework for Representing, Rendering, Editing, and Animating Type](http://ronaldperry.org/SaffronTechDocs/Saffron_Paper_SIGGRAPH_Submission.pdf) 2002, from the [Saffron project](http://ronaldperry.org/SaffronTechDocs/).
-  * [Nitro (Saffron successor) outperforms FreeType with much simpler code](http://ronaldperry.org/SaffronTechDocs/Nitro_Versus_FreeType.pdf) 2014.
+  * [Nitro (Saffron successor) on GPU outperforms FreeType on CPU with much simpler code](http://ronaldperry.org/SaffronTechDocs/Nitro_Versus_FreeType.pdf) 2014.
 
 ## 3D Graphics Engines using Signed Distance Fields
 Open Source:
-* Curv
+* [Curv](https://github.com/curv3d/curv)
 * Matt Keeter
 * mTec
 
