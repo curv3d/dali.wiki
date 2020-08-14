@@ -25,7 +25,8 @@
   2. A fragment shader maps [x,y] coords to pixel colours (random access). Which supports non-affine transformations.
 * [Efficient GPU Path Rendering Using Scanline Rasterization](http://kunzhou.net/zjugaps/pathrendering/GPUpathrendering.pdf) 2016.
   Almost as fast as Piet. "Even if the precomputation cost of vector textures is disregarded, supporting random sample access necessitates a data  structure querying  cost  at  each  sample,  whereas  our method does not have such a cost for span-covered samples. In addition, the underlying data structure can have significant variation in the query cost among different texture locations, which leads to poor load-balancing on the wide SIMD threads of modern GPUs."
-* [Spinel](https://fuchsia.googlesource.com/fuchsia/+/refs/heads/master/src/graphics/lib/compute/spinel/). Vulkan 1.1 only, fast.
+* [Spinel](https://fuchsia.googlesource.com/fuchsia/+/refs/heads/master/src/graphics/lib/compute/spinel/).
+  Vulkan 1.1 only. Each GPU vendor/architecture has a parameter set.
   Data structures:
    * Paths: first-class standalone objects
    * Rasters: transformed-to-screen-space rasterized Paths
@@ -35,6 +36,9 @@
   Extensible rendering model.
   The pipeline rasterizes paths, builds a scene graph of where paths appear on layers, and encodes how each layer is rendered.
   These inputs are passed to a fast tile-based renderer that is a “virtual machine” for rendering vector graphics, blending layers, applying masks, etc.
+* [Slug](http://sluglibrary.com/) (proprietary & patented) uses
+  [GPU-Centered Font Rendering Directly from Glyph Outlines](http://jcgt.org/published/0006/02/02/) 2017.
+  Render fonts directly from paths, similar to Piet etc.
 
 ## Text Rendering using Signed Distance Fields
 * The most well known technique is to sample the SDF as a texture.
