@@ -66,7 +66,8 @@ glows and drop shadows.
   and can reconstruct an SDF on the fly.
   * [Real-time texture-mapped vector glyphs](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.154.9948) 2006.
   * [GLyphy](https://github.com/behdad/glyphy) 2010. [Video](http://vimeo.com/behdad/glyphy). OpenGL ES2. Glyph boundaries approximated by arc segments.
-* Adaptively Sampled Distance Fields (proprietary and patented)
+* Adaptively Sampled Distance Fields [Frisken 2000] (proprietary and patented)
+  * Can represent polygonal boundaries of 2D and 3D shapes to arbitrary precision, but they only approximate corner features and require a O(log(1/ε)) random-access lookup cost for precision ε, since more levels of a quadtree (or octtree) need to be traversed near corners. The the Saffron text rendering engine extends ADFs with a biquadratic approximation of the sampled distance field [Frisken et al. 2005] and an explicit representation of the distance field around sharp corners [Perry and Frisken 2005; Frisken and Perry 2004, among several other patents]. Combining explicit corners and biquadratic interpolation reduces the lookup and storage cost but requires use of different specialized cell types in different parts of the image.
   * [A New Framework for Representing, Rendering, Editing, and Animating Type](http://ronaldperry.org/SaffronTechDocs/Saffron_Paper_SIGGRAPH_Submission.pdf) 2002, from the [Saffron project](http://ronaldperry.org/SaffronTechDocs/).
   * [Nitro (Saffron successor) on GPU outperforms FreeType on CPU with much simpler code](http://ronaldperry.org/SaffronTechDocs/Nitro_Versus_FreeType.pdf) 2014.
 
