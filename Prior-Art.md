@@ -41,14 +41,21 @@
   Render fonts directly from paths, similar to Piet etc.
 
 ## Text Rendering using Signed Distance Fields
+Given an SDF representation of a font, you can use SDF operations to
+dynamically add special effects, like outlining, varying the font weight,
+glows and drop shadows.
+[Emboldening requires a mitred SDF, glows require a rounded SDF. ???]
 * The most well known technique is to sample the SDF as a texture.
   [Original paper](https://steamcdn-a.akamaihd.net/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf).
-  Given an SDF texture, rendering is very fast, and you can use SDF operations to dynamically add special effects,
-  like outlining, varying the font weight, glows and drop shadows.
+  Given an SDF texture, rendering is very fast.
   * [Practical analytic 2D signed distance field generation](https://dl.acm.org/doi/10.1145/2897839.2927417) 2016.
     [Extended abstract](https://sci-hub.tw/10.1145/2897839.2927417).
     Instead of computing the distance from each sample pixel to the pixels in the rasterized path,
     this technique computes the true distance. Used by Skia.
+  * How Skia renders SDF textures (tutorial):
+    [Part 1](https://www.essentialmath.com/blog/?p=111),
+    [Part 2](https://www.essentialmath.com/blog/?p=128),
+    [Part 3](https://www.essentialmath.com/blog/?p=151).
   * [Qt uses SDF textures.](https://www.qt.io/blog/2011/07/15/text-rendering-in-the-qml-scene-graph)
   * A simple SDF texture is limited by the sampling resolution in how accurately it can reproduce the underlying SDF.
     Scaling the SDF beyond the Nyquist frequency results in artifacts like rounded corners.
@@ -65,6 +72,6 @@ Open Source:
 * Matt Keeter
 * mTec
 
-Commercial:
+Proprietary:
 * [Unbound](https://www.unbound.io)
 * Dreams
