@@ -26,7 +26,7 @@
 * [Efficient GPU Path Rendering Using Scanline Rasterization](http://kunzhou.net/zjugaps/pathrendering/GPUpathrendering.pdf) 2016.
   Almost as fast as Piet. "Even if the precomputation cost of vector textures is disregarded, supporting random sample access necessitates a data  structure querying  cost  at  each  sample,  whereas  our method does not have such a cost for span-covered samples. In addition, the underlying data structure can have significant variation in the query cost among different texture locations, which leads to poor load-balancing on the wide SIMD threads of modern GPUs."
 * [Spinel](https://fuchsia.googlesource.com/fuchsia/+/refs/heads/master/src/graphics/lib/compute/spinel/).
-  Vulkan 1.1 only. Each GPU vendor/architecture has a parameter set.
+  Vulkan 1.1; each GPU vendor/architecture has a parameter set.
   Data structures:
    * Paths: first-class standalone objects
    * Rasters: transformed-to-screen-space rasterized Paths
@@ -64,8 +64,8 @@ glows and drop shadows.
 * Vector Textures: An OpenType font glyph is an outline made of line segments and Bezier splines.
   A vector texture is a map from pixel coordinates to the outline segments closest to the pixel,
   and can be used to reconstruct an SDF, in the GPU during text rendering.
-  * [Real-time texturemapped vector glyphs](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.154.9948) 2006.
-  * [GLyphy](https://github.com/behdad/glyphy) is a signed-distance-field (SDF) text renderer using OpenGL ES2 shading language. [Video](http://vimeo.com/behdad/glyphy). High quality, not using SDF textures. Glyph boundaries approximated by arc segments (not line segments).
+  * [Real-time texture-mapped vector glyphs](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.154.9948) 2006.
+  * [GLyphy](https://github.com/behdad/glyphy) 2010. [Video](http://vimeo.com/behdad/glyphy). OpenGL ES2. Glyph boundaries approximated by arc segments.
 * Adaptively Sampled Distance Fields (proprietary and patented)
   * [A New Framework for Representing, Rendering, Editing, and Animating Type](http://ronaldperry.org/SaffronTechDocs/Saffron_Paper_SIGGRAPH_Submission.pdf) 2002, from the [Saffron project](http://ronaldperry.org/SaffronTechDocs/).
   * [Nitro (Saffron successor) on GPU outperforms FreeType on CPU with much simpler code](http://ronaldperry.org/SaffronTechDocs/Nitro_Versus_FreeType.pdf) 2014.
