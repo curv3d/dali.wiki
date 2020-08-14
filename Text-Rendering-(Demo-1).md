@@ -4,7 +4,7 @@ Text rendering for Demo 1. Goals:
 * Scaleable, from unreadably small, to huge, suitable for a Zoomable User Interface (ZUI).
   Large amounts of text can be rendered quickly.
   We can reproduce this: http://wdobbie.com/warandpeace/
-* A fixed set of SDF operators that are useful with text.
+* A fixed set of SDF operators that are useful with text. Eg:
   * `offset`: vary font weight from light to bold
   * `shell`: construct an outline font
   * affine transformations
