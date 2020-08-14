@@ -40,7 +40,7 @@
   [GPU-Centered Font Rendering Directly from Glyph Outlines](http://jcgt.org/published/0006/02/02/) 2017.
   Render fonts directly from paths, similar to Piet etc.
 
-## Text Rendering using Signed Distance Fields
+## GPU Text Rendering using Signed Distance Fields
 Given an SDF representation of a font, you can use SDF operations to
 dynamically add special effects, like outlining, varying the font weight,
 glows and drop shadows.
@@ -63,7 +63,7 @@ glows and drop shadows.
     eliminate most artifacts, but some remain.
 * Vector Textures: An OpenType font glyph is an outline made of line segments and Bezier splines.
   A vector texture is a map from pixel coordinates to the outline segments closest to the pixel,
-  and can be used to reconstruct an SDF, in the GPU during text rendering.
+  and can reconstruct an SDF on the fly.
   * [Real-time texture-mapped vector glyphs](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.154.9948) 2006.
   * [GLyphy](https://github.com/behdad/glyphy) 2010. [Video](http://vimeo.com/behdad/glyphy). OpenGL ES2. Glyph boundaries approximated by arc segments.
 * Adaptively Sampled Distance Fields (proprietary and patented)
