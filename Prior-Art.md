@@ -71,7 +71,7 @@ glows and drop shadows.
   * [GLyphy](https://github.com/behdad/glyphy) 2010. [Video](http://vimeo.com/behdad/glyphy). OpenGL ES2.
     Glyph boundaries approximated by arc segments.
 * Adaptively Sampled Distance Fields [Frisken 2000] (proprietary and patented)
-  * Uses an octtree or quadtree to represent a sampled SDF: higher resolution and more tree levels where the rate of change is higher (eg near corners). Saffron extends ADFs with a biquadratic approximation of the sampled distance field [Frisken et al. 2005] and an explicit representation of the distance field around sharp corners [Perry and Frisken 2005; Frisken and Perry 2004, among several other patents]. Combining explicit corners and biquadratic interpolation reduces the lookup and storage cost by using multiple cell types.
+  * Uses an octtree or quadtree to represent a sampled SDF: higher resolution and more tree levels where the rate of change is higher (eg near corners). Saffron extends ADFs with a biquadratic approximation of the sampled distance field and an explicit representation of the distance field around sharp corners. This reduces the lookup and storage cost by using multiple cell types.
   * [A New Framework for Representing, Rendering, Editing, and Animating Type](http://ronaldperry.org/SaffronTechDocs/Saffron_Paper_SIGGRAPH_Submission.pdf) 2002, from the [Saffron project](http://ronaldperry.org/SaffronTechDocs/).
   * [Nitro (Saffron successor) on GPU outperforms FreeType on CPU with much simpler code](http://ronaldperry.org/SaffronTechDocs/Nitro_Versus_FreeType.pdf) 2014.
 
