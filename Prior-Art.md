@@ -44,7 +44,7 @@
 Given an SDF representation of a font, you can use SDF operations to
 dynamically add special effects, like outlining, varying the font weight,
 glows and drop shadows.
-[Emboldening requires a mitred SDF, glows require a rounded SDF. ???]
+[Emboldening requires a mitred SDF, glows require an exact SDF.]
 * The most well known technique is to sample the SDF as a texture.
   [Original paper](https://steamcdn-a.akamaihd.net/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf).
   Rendering is very fast.
@@ -64,8 +64,9 @@ glows and drop shadows.
 * Vector Textures: An OpenType font glyph is an outline made of line segments and Bezier splines.
   A vector texture is a map from pixel coordinates to the outline segments closest to the pixel,
   and can reconstruct an SDF on the fly.
-  * [Real-time texture-mapped vector glyphs](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.154.9948) 2006.
+  * [Real-time texture-mapped vector glyphs](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.154.9948) [Qin 2006].
     Supports mitering and embossing by providing an accurate distance field in a relatively wide region around the contour.
+    Supports exact _and_ mitred distance fields.
   * [GLyphy](https://github.com/behdad/glyphy) 2010. [Video](http://vimeo.com/behdad/glyphy). OpenGL ES2. Glyph boundaries approximated by arc segments.
 * Adaptively Sampled Distance Fields [Frisken 2000] (proprietary and patented)
   * Uses an octtree or quadtree to represent a sampled SDF: higher resolution and more tree levels where the rate of change is higher (eg near corners). Saffron extends ADFs with a biquadratic approximation of the sampled distance field [Frisken et al. 2005] and an explicit representation of the distance field around sharp corners [Perry and Frisken 2005; Frisken and Perry 2004, among several other patents]. Combining explicit corners and biquadratic interpolation reduces the lookup and storage cost by using multiple cell types.
