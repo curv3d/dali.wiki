@@ -1,5 +1,11 @@
 ## 2D Vector Graphics on a GPU
 * [Piet](https://github.com/linebender/piet-gpu) : [Fast 2D rendering on GPU](https://raphlinus.github.io/rust/graphics/gpu/2020/06/13/fast-2d-rendering.html). Fastest architecture for path rendering on modern GPUs.
+     * [Fast 2D rendering on GPU, 2020 June 13](https://raphlinus.github.io/rust/graphics/gpu/2020/06/13/fast-2d-rendering.html).
+       "This is the architecture to beat." Supports signed distance fields. Overview only, code in repo.
+     * [A sort-middle architecture for 2D graphics, 2020 June 12](https://raphlinus.github.io/rust/graphics/gpu/2020/06/12/sort-middle.html).
+       This is an older design.
+     * [Piet-GPU progress report, 2020 June 1](https://raphlinus.github.io/rust/graphics/gpu/2020/06/01/piet-gpu-progress.html).
+       A still older design.
 * [Pathfinder 3](https://github.com/servo/pathfinder) :
   [A Look at Pathfinder](https://nical.github.io/posts/a-look-at-pathfinder.html) (May 2019).
   [Related approaches](https://github.com/servo/pathfinder/wiki/Related-approaches).
@@ -11,7 +17,7 @@
   Mask tiles may be rendered in any order. Constructing the float textures is a separate phase from compositing,
   and the float textures could be generated in other ways, such as using 2D distance fields.
 
-* [Skia](https://skia.org/) : Backends for CPU, OpenGL, Metal. WASM. Mature, production quality, full-featured.
+* [Skia](https://skia.org/) : Backends for CPU, OpenGL, Metal. WASM. Used by Chrome and Android.
   * Immediate mode API that renders back to front. Overdraw makes it slower than newer designs (Pathfinder and Piet).
   * Closed figures bounded by line segments, quadratics, cubics, conic sections. All the boolean operations (which operate on the boundary representation: very complex).
 * [GPU Text Rendering with Vector Textures](http://wdobbie.com/post/gpu-text-rendering-with-vector-textures/). 2016, WebGL.
@@ -75,6 +81,7 @@ glows and drop shadows.
   * Uses an octtree or quadtree to represent a sampled SDF: higher resolution and more tree levels where the rate of change is higher (eg near corners). Saffron adds patented extensions: a biquadratic approximation of the sampled distance field and an explicit representation of the distance field around sharp corners. This combination reduces the lookup and storage cost by using multiple cell types.
   * [A New Framework for Representing, Rendering, Editing, and Animating Type](http://ronaldperry.org/SaffronTechDocs/Saffron_Paper_SIGGRAPH_Submission.pdf) 2002, from the [Saffron project](http://ronaldperry.org/SaffronTechDocs/).
   * [Nitro (Saffron successor) on GPU outperforms FreeType on CPU with much simpler code](http://ronaldperry.org/SaffronTechDocs/Nitro_Versus_FreeType.pdf) 2014.
+  * Note: Other hierarchical sampled SDF structures with better GPU support: VDB, mipmap
 
 ## 3D Graphics Engines using Signed Distance Fields
 Open Source:
