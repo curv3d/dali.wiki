@@ -36,15 +36,18 @@ No real implementation can match this ideal. There are tradeoffs among the goals
   with separate tuned parameter sets for each GPU vendor + architecture.
 
 ## Design Concepts
-The easy and obvious approach to text rendering is to use SDF textures,
-eg use [MSDFgen](https://github.com/Chlumsky/msdfgen).
+The easy and obvious approach to text rendering is to use SDF textures.
 However, it has limitations:
- * Some quality issues (rendering artifacts due to the SDF texture encoding).
- * Update: In `mtsdf` mode, `MSDFgen` gives you a choice between
-   exact and mitred distance fields,
-   the way that "Real-Time, Texture-Mapped Vector Glyphs" does.
-   I'd like to use a mitred SDF for emboldened text and mitred outlines,
-   and an exact SDF for glow effects, fuzzy drop shadows, and rounded outlines.
+ * Quality issues. Conversion of glyph outline data to an SDF texture discards
+   information, and you get rendering artifacts that are especially noticeable
+   when text is zoomed in or otherwise subject to interesting transformations.
+   The quality is not competitive to Slug and other libraries that render directly
+   from outline data. [MSDFgen](https://github.com/Chlumsky/msdfgen) is the best
+   known solution for mitigating artifacts, but still isn't competitive.
+ * "Full SDF semantics" includes having a choice between exact and mitred distance
+   fields, as seen in "Real-Time, Texture-Mapped Vector Glyphs".
+   Both options are needed for different special effects.
+   `MSDFgen` gives approximations of both options when used in `mtsdf` mode.
  * It doesn't support fully dynamic content. Generating an MSDF font is expensive.
  * It doesn't work for the general case of rendering SVG-style outlines.
    I'm inspired by how Piet uses one general purpose mechanism for rendering
@@ -67,7 +70,7 @@ is a special case of this.
   * A pipeline of compute shaders, as seen in Piet, Spinel, etc.
   * Offload all intensive work to the GPU. Just load raw vector graphics into the GPU,
     and the conversion to an efficiently renderable data structure happens very
-    quickly, as seen in Piet, Spinel, "Massively Parallel Vector Graphics", etc.
+    quickly, as seen in Piet, Spinel, Slug, "Massively Parallel Vector Graphics", etc.
   * Tile based rendering. The frame buffer is partitioned into 16x16 pixel tiles.
     Only geometric primitives that intersect a tile are considered when rendering a tile.
     As seen in Piet, Spinel, etc.
