@@ -23,9 +23,9 @@ No real implementation can match this ideal. There are tradeoffs among the goals
  * Flexibility is paramount. It's the main purpose of the Dali project,
    and it's what no mainstream graphics engine delivers right now.
  * Rendering speed is important. But we can accept an expensive pre-processing step
-   to convert a font into a more efficient data structure.
+   to convert a font into a more efficient data structure, especially in the Demo 1 release.
  * Quality is important. But there are two features from the era before retina displays
-   that we don't care about: font hinting, and the type of sub-pixel rendering
+   and compositing window managers that we don't care about: font hinting, and the type of sub-pixel rendering
    that takes into account the layout of R, G, B phosphors within a pixel.
 * We get portability to all operating environments (including to WASM and web browsers) by targeting WebGPU,
   at the cost of supporting only modern GPU hardware.
