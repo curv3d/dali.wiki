@@ -12,7 +12,7 @@ Text rendering for Demo 1. Goals:
 
 An ideal text rendering implementation has:
 1. *Flexibility*: Full support for SDF semantics. Exact and mitred distance fields, accurate in a relatively
-   wide region around the contour. Gradients.
+   wide region around the glyph. Gradients.
 2. *Performance*: High rendering speed.
    Low latency: avoids expensive preprocessing on the CPU before text rendering can begin.
 3. *Quality*: High quality at all zoom scales: accurate outlines with sharp corners, subpixel antialiasing.
