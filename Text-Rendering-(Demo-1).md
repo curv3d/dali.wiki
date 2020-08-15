@@ -44,3 +44,5 @@ Design Concepts:
   * Vector textures (random access vector graphics).
     Each glyph is represented by a data structure that efficiently maps [x,y] coordinates
     to the sample value (signed distance) at that coordinate.
+    As seen in "Real-time texture-mapped vector glyphs" (vector textures),
+    "Massively Parallel Vector Graphics" (shortcut trees), etc.
