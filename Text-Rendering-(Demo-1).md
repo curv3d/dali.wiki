@@ -30,7 +30,7 @@ No real implementation can match this ideal. There are tradeoffs among the goals
 * We get portability to all operating environments (including to WASM and web browsers) by targeting WebGPU,
   at the cost of supporting only modern GPU hardware.
 * Simplicity is bought by only targetting generic WebGPU, at the expense of the performance
-  that could be obtained with multiple specialized backends targetting Vulkan, DX12 and Metal,
+  that could be gained with multiple specialized backends targetting Vulkan, DX12 and Metal,
   with separate tuned parameter sets for each GPU vendor + architecture.
 
 Design Concepts:
