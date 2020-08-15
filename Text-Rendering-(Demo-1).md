@@ -1,4 +1,6 @@
-Text rendering for Demo 1. Goals:
+Text rendering for the Demo 1 release.
+
+## Goals:
 * Truetype fonts (lines and quadratric Beziers), but not Type 1/Postscript fonts (cubic beziers)
 * ASCII, but not the full complexity of Unicode font rendering
 * Scaleable, from unreadably small, to huge, suitable for a Zoomable User Interface (ZUI).
@@ -22,8 +24,7 @@ An ideal text rendering implementation has:
 No real implementation can match this ideal. There are tradeoffs among the goals. For this project:
  * Flexibility is paramount. It's the main purpose of the Dali project,
    and it's what no mainstream graphics engine delivers right now.
- * Rendering speed is important. But we can accept an expensive pre-processing step
-   to convert a font into a more efficient data structure, especially in the Demo 1 release.
+ * Rendering speed is important.
  * Quality is important. But there are two features from the era before retina displays
    and compositing window managers that we don't care about: font hinting, and the type of sub-pixel rendering
    that takes into account the layout of R, G, B phosphors within a pixel.
@@ -33,12 +34,25 @@ No real implementation can match this ideal. There are tradeoffs among the goals
   that could be gained with multiple specialized backends targetting Vulkan, DX12 and Metal,
   with separate tuned parameter sets for each GPU vendor + architecture.
 
-Design Concepts:
-* High performance on a modern GPU:
-  * A pipeline of compute shaders, as seen in Piet, Spinel, etc.
-  * Tile based rendering. The frame buffer is partitioned into 16x16 pixel tiles.
-    Only geometric primitives that intersect a tile are considered when rendering a tile.
-    As seen in Piet, Spinel, etc.
+## Design Concepts
+The easy and obvious approach to text rendering is to use SDF textures,
+eg use [MSDFgen](https://github.com/Chlumsky/msdfgen).
+However, it has limitations:
+ * Some quality issues (rendering artifacts due to the SDF texture encoding).
+ * It doesn't give you a choice between exact and mitred distance fields,
+   the way that "Real-Time, Texture-Mapped Vector Glyphs" does.
+   I'd like to use a mitred SDF for emboldened text and mitred outlines,
+   and an exact SDF for glow effects, fuzzy drop shadows, and rounded outlines.
+ * It doesn't work for the general case of rendering SVG-style outlines.
+   I'm inspired by how Piet uses one general purpose mechanism for rendering
+   both font glyphs and general vector-based outlines.
+ * It doesn't demonstrate any new text rendering technology for the first demo.
+
+I do want to support SDF textures as one kind of primitive shape, in both 2D and 3D,
+but in a general purpose way, not in a form that is specialized to font rendering.
+I do want to support general 2D vector graphics, and I'm hoping that text rendering
+is a special case of this.
+
 * Flexibility:
   * Full SDF semantics, as seen in "Real-Time, Texture-Mapped Vector Glyphs".
   * Vector textures (random access vector graphics).
@@ -46,3 +60,8 @@ Design Concepts:
     to the sample value (signed distance) at that coordinate.
     As seen in "Real-time texture-mapped vector glyphs" (vector textures),
     "Massively Parallel Vector Graphics" (shortcut trees), etc.
+* High performance on a modern GPU:
+  * A pipeline of compute shaders, as seen in Piet, Spinel, etc.
+  * Tile based rendering. The frame buffer is partitioned into 16x16 pixel tiles.
+    Only geometric primitives that intersect a tile are considered when rendering a tile.
+    As seen in Piet, Spinel, etc.
