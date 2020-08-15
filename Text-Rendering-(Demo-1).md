@@ -29,6 +29,9 @@ No real implementation can match this ideal. There are tradeoffs among the goals
  * Rendering speed is important. However, the expanded palette of special effects
    has a performance cost, relative to the fastest known text renderers for body
    text in an upright orthogonal view.
+   The goal is not to match Piet's performance, but to be fast enough to support responsive,
+   non-traditional user interfaces, for games, UI research, 3D modelling tools, etc,
+   given that a modern GPU is a prerequisite for running Dali.
  * Quality is important. There are two features from the era before retina displays
    and compositing window managers that we don't care about: font hinting, and the type of sub-pixel rendering
    that takes into account the layout of R, G, B phosphors within a pixel.
