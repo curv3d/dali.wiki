@@ -8,7 +8,7 @@ Text rendering for the Demo 1 release.
   We can reproduce this: http://wdobbie.com/warandpeace/
 * A fixed set of SDF operators that are useful with text. Eg:
   * Vary font weight from light to bold
-  * Rounded or mitred outlines
+  * Rounded and mitred outlines
   * Glows and drop shadows
   * Affine and non-affine transformations
     * Eg, fisheye lens transformation (might be useful for a ZUI)
