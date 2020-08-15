@@ -74,6 +74,8 @@ glows and drop shadows.
     Supports mitering and embossing by providing an accurate distance field in a relatively wide region around the contour.
     Supports exact _and_ mitred distance fields, and gradients.
     Constructing a vector texture is expensive, but unlike an SDF texture it isn't resolution dependent.
+  * [Precise vector textures for real-time 3D rendering](https://www.researchgate.net/publication/220792067_Precise_vector_textures_for_real-time_3D_rendering) [Qin 2008].
+    How to quickly compute the signed distance to a bezier curve segment on a GPU (for implementing vector textures).
   * [GLyphy](https://github.com/behdad/glyphy) 2010. [Video](http://vimeo.com/behdad/glyphy). OpenGL ES2.
     Glyph boundaries approximated by arc segments.
 * [Adaptively Sampled Distance Fields](https://graphics.stanford.edu/courses/cs468-03-fall/Papers/frisken00adaptively.pdf)
