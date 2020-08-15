@@ -42,7 +42,7 @@ No real implementation can match this ideal. There are tradeoffs among the goals
    with separate tuned parameter sets for each GPU vendor + architecture.
 
 ## Design Concepts
-The easy and obvious approach to text rendering is to use SDF textures.
+The easy and obvious approach to GPU text rendering is to use SDF textures.
 However, it has limitations:
  * Quality issues. Conversion of glyph outline data to an SDF texture discards
    information, and you get rendering artifacts that are especially noticeable
