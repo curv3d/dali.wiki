@@ -46,7 +46,7 @@ However, it has limitations:
  * It doesn't work for the general case of rendering SVG-style outlines.
    I'm inspired by how Piet uses one general purpose mechanism for rendering
    both font glyphs and general vector-based outlines.
- * It doesn't demonstrate any new text rendering technology for the first demo.
+ * It doesn't demonstrate an improvement in text rendering technology for the first demo.
 
 I do want to support SDF textures as one kind of primitive shape, in both 2D and 3D,
 but in a general purpose way, not in a form that is specialized to font rendering.
