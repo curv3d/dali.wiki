@@ -26,15 +26,17 @@ An ideal text rendering implementation has:
 No real implementation can match this ideal. There are tradeoffs among the goals. For this project:
  * Flexibility is paramount. It's the main purpose of the Dali project,
    and it's what no mainstream graphics engine delivers right now.
- * Rendering speed is important.
- * Quality is important. But there are two features from the era before retina displays
+ * Rendering speed is important. However, the expanded palette of special effects
+   has a performance cost, relative to the fastest known text renderers for body
+   text in an upright orthogonal view.
+ * Quality is important. There are two features from the era before retina displays
    and compositing window managers that we don't care about: font hinting, and the type of sub-pixel rendering
    that takes into account the layout of R, G, B phosphors within a pixel.
-* We get portability to all operating environments (including to WASM and web browsers) by targeting WebGPU,
-  at the cost of supporting only modern GPU hardware.
-* Simplicity is bought by only targetting generic WebGPU, at the expense of the performance
-  that could be gained with multiple specialized backends targetting Vulkan, DX12 and Metal,
-  with separate tuned parameter sets for each GPU vendor + architecture.
+ * We get portability to all operating environments (including to WASM and web browsers) by targeting WebGPU,
+   at the cost of supporting only modern GPU hardware.
+ * Simplicity is bought by only targetting generic WebGPU, at the expense of the performance
+   that could be gained with multiple specialized backends targetting Vulkan, DX12 and Metal,
+   with separate tuned parameter sets for each GPU vendor + architecture.
 
 ## Design Concepts
 The easy and obvious approach to text rendering is to use SDF textures.
