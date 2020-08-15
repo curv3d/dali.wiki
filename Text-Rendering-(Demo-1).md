@@ -40,7 +40,8 @@ The easy and obvious approach to text rendering is to use SDF textures,
 eg use [MSDFgen](https://github.com/Chlumsky/msdfgen).
 However, it has limitations:
  * Some quality issues (rendering artifacts due to the SDF texture encoding).
- * It doesn't give you a choice between exact and mitred distance fields,
+ * Update: In `mtsdf` mode, `MSDFgen` gives you a choice between
+   exact and mitred distance fields,
    the way that "Real-Time, Texture-Mapped Vector Glyphs" does.
    I'd like to use a mitred SDF for emboldened text and mitred outlines,
    and an exact SDF for glow effects, fuzzy drop shadows, and rounded outlines.
