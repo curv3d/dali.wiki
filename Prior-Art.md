@@ -21,7 +21,7 @@
   * Immediate mode API that renders back to front. Overdraw makes it slower than newer designs (Pathfinder and Piet).
   * Closed figures bounded by line segments, quadratics, cubics, conic sections. All the boolean operations (which operate on the boundary representation: very complex).
 * [GPU Text Rendering with Vector Textures](http://wdobbie.com/post/gpu-text-rendering-with-vector-textures/). 2016, WebGL.
-* [Massively-Parallel Vector Graphics](http://w3.impa.br/~diego/projects/GanEtAl14/) 2014. Open source.
+* [Massively-Parallel Vector Graphics](http://w3.impa.br/~diego/projects/GanEtAl14/) 2014. Open source. CUDA.
   1. Preprocessing on the GPU creates a "shortcut tree" (quadtree), fast enough for dynamic graphics.
      This structure allows random access to sample* colours, supporting non-affine transformations.
      (*)Multiple samples per pixel.
