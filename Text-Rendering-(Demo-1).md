@@ -16,6 +16,7 @@ An ideal text rendering implementation has:
 1. *Flexibility*: Full support for SDF semantics. Exact and mitred distance fields, accurate in a relatively
    wide region around the glyph. Gradients.
 2. *Performance*: High rendering speed.
+   Fully dynamic content (eg, glyphs can change in real time).
    Low latency: avoids expensive preprocessing on the CPU before text rendering can begin.
 3. *Quality*: High quality at all zoom scales: accurate outlines with sharp corners, subpixel antialiasing.
 4. *Portability*: Runs on all currently used hardware and operating environments.
@@ -43,6 +44,7 @@ However, it has limitations:
    the way that "Real-Time, Texture-Mapped Vector Glyphs" does.
    I'd like to use a mitred SDF for emboldened text and mitred outlines,
    and an exact SDF for glow effects, fuzzy drop shadows, and rounded outlines.
+ * It doesn't support fully dynamic content. Generating an MSDF font is expensive.
  * It doesn't work for the general case of rendering SVG-style outlines.
    I'm inspired by how Piet uses one general purpose mechanism for rendering
    both font glyphs and general vector-based outlines.
@@ -62,6 +64,9 @@ is a special case of this.
     "Massively Parallel Vector Graphics" (shortcut trees), etc.
 * High performance on a modern GPU:
   * A pipeline of compute shaders, as seen in Piet, Spinel, etc.
+  * Offload all intensive work to the GPU. Just load raw vector graphics into the GPU,
+    and the conversion to an efficiently renderable data structure happens very
+    quickly, as seen in Piet, Spinel, "Massively Parallel Vector Graphics", etc.
   * Tile based rendering. The frame buffer is partitioned into 16x16 pixel tiles.
     Only geometric primitives that intersect a tile are considered when rendering a tile.
     As seen in Piet, Spinel, etc.
