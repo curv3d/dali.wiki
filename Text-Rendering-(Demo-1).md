@@ -19,6 +19,9 @@ An ideal text rendering implementation has:
 2. *Performance*: High rendering speed.
    Fully dynamic content (eg, glyphs can change in real time).
    Low latency: avoids expensive preprocessing on the CPU before text rendering can begin.
+   * Raph Levien mentions a specific use case for dynamic content: "variable fonts,
+     and especially the ability to vary the parameters dynamically, either as an animation or microtypography.
+     Such applications are not compatible with precomputation and require a more dynamic pipeline."
 3. *Quality*: High quality at all zoom scales: accurate outlines with sharp corners, subpixel antialiasing.
 4. *Portability*: Runs on all currently used hardware and operating environments.
 5. *Simplicity*: Simple code.
@@ -80,3 +83,31 @@ is a special case of this.
   * Tile based rendering. The frame buffer is partitioned into 16x16 pixel tiles.
     Only geometric primitives that intersect a tile are considered when rendering a tile.
     As seen in Piet, Spinel, etc.
+
+## Where I'm at right now
+Can Piet be modified to compute signed distances to glyph boundaries,
+after the manner of "Real-time texture-mapped vector glyphs"?
+Raph Levien suggests that Piet can be extended to do distance field rendering of strokes
+(rather than the current approach of converting strokes to area fills).
+So maybe there is hope. I need to study Piet some more.
+
+Maybe we need to use a "vector texture" data structure.
+This is a 2D array or quadtree that supports efficient random access,
+and maps a pixel coordinate to the distance from the coordinate to the nearest glyph boundary.
+Some issues:
+* Constructing the data structure: how expensive is that?
+  The Slug library just gives up and precompiles font data into a special format, offline,
+  which is loaded from a file. So there's no dynamic glyph data.
+  "Massively Parallel Vector Graphics" uses the GPU to construct a quadtree (called a "shortcut tree"),
+  and claims the process is fast and inline.
+  So better look at that more closely. Raph Leviens has this critique:
+  > Let’s look at precomputation in more detail. Much of the literature on GPU rendering assumes that an expensive precomputation pass is practical, and this pass often involves very sophisticated data structures. For example, Massively-Parallel Vector Graphics cites a precomputation time for the classic Ghostscript tiger image of 31.04ms, which destroys any hope of using the technique for fully dynamic applications.
+
+* How expensive is a distance lookup?
+
+* What is the memory consumption for this random access structure?
+
+* On a GPU, compute is fast and access to global memory is slow.
+  Cache coherence on global memory access is going to be important,
+  and a random access structure might result in poor access patterns.
+  A vector texture that consumes a lot of memory may also be slow to construct and access.
