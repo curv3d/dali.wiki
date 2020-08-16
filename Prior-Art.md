@@ -44,7 +44,9 @@
   These inputs are passed to a fast tile-based renderer that is a “virtual machine” for rendering vector graphics, blending layers, applying masks, etc.
 * [Slug](http://sluglibrary.com/) (proprietary & patented) uses
   [GPU-Centered Font Rendering Directly from Glyph Outlines](http://jcgt.org/published/0006/02/02/) 2017.
-  Render fonts directly from paths, similar to Piet etc.
+  OpenGL 3.x and DX10.
+  Renders fonts directly from path data. Fonts are precompiled into a special format, which is then loaded
+  from a file.
 
 ## GPU Text Rendering using Signed Distance Fields
 Given an SDF representation of a font, you can use SDF operations to
