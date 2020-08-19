@@ -84,6 +84,40 @@ is a special case of this.
     Only geometric primitives that intersect a tile are considered when rendering a tile.
     As seen in Piet, Spinel, etc.
 
+## Implementation Ideas
+I know how to create an architecture that satisfies the Flexibility requirements,
+but I can only guess how to make it fast. That's pretty normal at this stage.
+Performance claims aren't real until you measure them,
+and you have to iterate the design to achieve high performance.
+Pathfinder has gone through 3 designs in the search for better performance,
+and Piet has gone through many iterations. 
+
+There are two kinds of performance optimizations.
+1. Make the entire architecture fast in the general case.
+   Which I can attempt to do by looking at "best practices" gleaned
+   from other projects.
+2. Optimize special cases, making those special cases
+   faster than the general case.
+
+My strategy will be to start with a general purpose architecture (flexibility over speed),
+and then look for performance improvements, which will have to be
+an iterative process.
+* "Real-time texture-mapped vector glyphs" is a general purpose architecture.
+  Font glyphs are represented using vector textures, which are random access,
+  mapping an [x,y] coordinate to a signed distance that is computed directly
+  from the outline data.
+* RTTMVG has an expensive preprocessing step to create the vector texture,
+  which happens on the CPU. "Massively Parallel Vector Graphics" has a much
+  faster preprocessing stage, which happens on the CPU. The vector texture
+  data structure is a quadtree, called a "shortcut tree", and maybe I can adapt
+  this data structure to do signed distance lookups.
+
+The evidence suggests that vector textures are slower than the fastest GPU text
+renderers (which only handle a special case of what Dali handles).
+I'm still looking for insights on how to make things fast in the general case.
+Speeding up special cases looks like an easier job.
+
+<!--
 ## Where I'm at right now
 Can Piet be modified to compute signed distances to glyph boundaries,
 after the manner of "Real-time texture-mapped vector glyphs"?
@@ -111,3 +145,4 @@ Some issues:
   Cache coherence on global memory access is going to be important,
   and a random access structure might result in poor access patterns.
   A vector texture that consumes a lot of memory may also be slow to construct and access.
+-->
