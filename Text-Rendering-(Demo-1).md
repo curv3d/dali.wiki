@@ -114,7 +114,7 @@ an iterative process.
 
 The evidence suggests that vector textures are slower than the fastest GPU text
 renderers (which only handle a special case of what Dali handles).
-I'm still looking for insights on how to make things fast in the general case.
+I'm still looking for insights on how to make things faster in the general case.
 Speeding up special cases looks like an easier job.
 
 <!--
