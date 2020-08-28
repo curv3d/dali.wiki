@@ -1,12 +1,13 @@
 ## 2D Vector Graphics on a GPU
 * [Piet](https://github.com/linebender/piet-gpu) : [Fast 2D rendering on GPU](https://raphlinus.github.io/rust/graphics/gpu/2020/06/13/fast-2d-rendering.html). Fastest architecture for path rendering on modern GPUs.
-  * [Fast 2D rendering on GPU, 2020 June 13](https://raphlinus.github.io/rust/graphics/gpu/2020/06/13/fast-2d-rendering.html).
+  * [Fast 2D rendering on GPU](https://raphlinus.github.io/rust/graphics/gpu/2020/06/13/fast-2d-rendering.html) (2020 June 13).
     "This is the architecture to beat." Supports signed distance fields. Overview only, code in repo.
-  * [A sort-middle architecture for 2D graphics, 2020 June 12](https://raphlinus.github.io/rust/graphics/gpu/2020/06/12/sort-middle.html).
+  * [A sort-middle architecture for 2D graphics](https://raphlinus.github.io/rust/graphics/gpu/2020/06/12/sort-middle.html) (2020 June 12).
     An older design.
-  * [Piet-GPU progress report, 2020 June 1](https://raphlinus.github.io/rust/graphics/gpu/2020/06/01/piet-gpu-progress.html).
+  * [Piet-GPU progress report](https://raphlinus.github.io/rust/graphics/gpu/2020/06/01/piet-gpu-progress.html) (2020 June 1).
     A still older design.
-  * [2D Graphics on Modern GPU, 2019 May 8](https://raphlinus.github.io/rust/graphics/gpu/2019/05/08/modern-2d.html)
+  * [2D Graphics on Modern GPU](https://raphlinus.github.io/rust/graphics/gpu/2019/05/08/modern-2d.html) (2019 May 8).
+    "The prototype mostly does just does fills and strokes of vector paths, but the *architecture* of the renderer is designed to accommodate a full 2D graphics imaging model... including distance-field rendering techniques"
 * [Pathfinder 3](https://github.com/servo/pathfinder) :
   [A Look at Pathfinder](https://nical.github.io/posts/a-look-at-pathfinder.html) (May 2019).
   [Related approaches](https://github.com/servo/pathfinder/wiki/Related-approaches).
