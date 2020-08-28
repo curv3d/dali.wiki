@@ -3,7 +3,7 @@
   * [Fast 2D rendering on GPU](https://raphlinus.github.io/rust/graphics/gpu/2020/06/13/fast-2d-rendering.html) (2020 June 13).
     "This is the architecture to beat." Supports signed distance fields. Overview only, code in repo.
   * [A sort-middle architecture for 2D graphics](https://raphlinus.github.io/rust/graphics/gpu/2020/06/12/sort-middle.html) (2020 June 12).
-    An older design.
+    [Additional notes](https://docs.google.com/document/d/1HNf5PDLz-uzNRIEDLt787J9GHYKKPb511JU6so3OadU).
   * [Piet-GPU progress report](https://raphlinus.github.io/rust/graphics/gpu/2020/06/01/piet-gpu-progress.html) (2020 June 1).
     A still older design.
   * [A Taste of GPU Compute](https://www.youtube.com/watch?v=eqkAaplKBc4)
