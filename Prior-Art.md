@@ -7,6 +7,7 @@
   * [Piet-GPU progress report](https://raphlinus.github.io/rust/graphics/gpu/2020/06/01/piet-gpu-progress.html) (2020 June 1).
     A still older design.
   * [2D Graphics on Modern GPU](https://raphlinus.github.io/rust/graphics/gpu/2019/05/08/modern-2d.html) (2019 May 8).
+    [Additional notes](https://docs.google.com/document/d/1LILagXyJgYtlm6y83x1Mc2VoNfOcvW_ZiCldZbs4yO8/).
     "The prototype mostly does just does fills and strokes of vector paths, but the *architecture* of the renderer is designed to accommodate a full 2D graphics imaging model... including distance-field rendering techniques"
 * [Pathfinder 3](https://github.com/servo/pathfinder) :
   [A Look at Pathfinder](https://nical.github.io/posts/a-look-at-pathfinder.html) (May 2019).
