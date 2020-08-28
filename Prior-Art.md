@@ -5,7 +5,7 @@
   * [A sort-middle architecture for 2D graphics](https://raphlinus.github.io/rust/graphics/gpu/2020/06/12/sort-middle.html) (2020 June 12).
     [Additional notes](https://docs.google.com/document/d/1HNf5PDLz-uzNRIEDLt787J9GHYKKPb511JU6so3OadU).
   * [Piet-GPU progress report](https://raphlinus.github.io/rust/graphics/gpu/2020/06/01/piet-gpu-progress.html) (2020 June 1).
-    A still older design.
+    New design using Vulkan.
   * [A Taste of GPU Compute](https://www.youtube.com/watch?v=eqkAaplKBc4)
     (2020 Feb 26). 2D Rendering at 22:10.
   * [2D Graphics on Modern GPU](https://raphlinus.github.io/rust/graphics/gpu/2019/05/08/modern-2d.html) (2019 May 8).
