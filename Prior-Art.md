@@ -1,5 +1,5 @@
 ## 2D Vector Graphics on a GPU
-* [Piet](https://github.com/linebender/piet-gpu) : [Fast 2D rendering on GPU](https://raphlinus.github.io/rust/graphics/gpu/2020/06/13/fast-2d-rendering.html). Fastest architecture for path rendering on modern GPUs.
+* [Piet](https://github.com/linebender/piet-gpu) : A fast, simple architecture for path rendering on modern GPUs.
   * [Fast 2D rendering on GPU](https://raphlinus.github.io/rust/graphics/gpu/2020/06/13/fast-2d-rendering.html) (2020 June 13).
     "This is the architecture to beat." Supports signed distance fields. Overview only, code in repo.
   * [A sort-middle architecture for 2D graphics](https://raphlinus.github.io/rust/graphics/gpu/2020/06/12/sort-middle.html) (2020 June 12).
@@ -10,9 +10,8 @@
     (2020 Feb 26). 2D Rendering at 22:10.
   * [2D Graphics on Modern GPU](https://raphlinus.github.io/rust/graphics/gpu/2019/05/08/modern-2d.html) (2019 May 8).
     [Additional notes](https://docs.google.com/document/d/1LILagXyJgYtlm6y83x1Mc2VoNfOcvW_ZiCldZbs4yO8/).
-    * The prototype mostly does just does fills and strokes of vector paths, but the *architecture* of the renderer is designed to accommodate a full 2D graphics imaging model... including distance-field rendering techniques.
-    * By treating “modern compute” as a big SIMD computer, I actually can write a competitive path renderer in a week. [Getting good performance on
-older GPUs, using all the weird specialized features, is vastly more complex.]
+    * "The prototype mostly does just does fills and strokes of vector paths, but the *architecture* of the renderer is designed to accommodate a full 2D graphics imaging model...including distance-field rendering techniques."
+    * "By [ignoring the fixed-function pipeline and] treating “modern compute” as a big SIMD computer, I actually can write a competitive path renderer in a week."
 * [Pathfinder 3](https://github.com/servo/pathfinder) :
   [A Look at Pathfinder](https://nical.github.io/posts/a-look-at-pathfinder.html) (May 2019).
   [Related approaches](https://github.com/servo/pathfinder/wiki/Related-approaches).
