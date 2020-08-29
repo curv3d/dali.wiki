@@ -1,5 +1,5 @@
 ## 2D Vector Graphics on a GPU
-* [Piet](https://github.com/linebender/piet-gpu) : A fast, simple architecture for path rendering on modern GPUs.
+* [Piet](https://github.com/linebender/piet-gpu) : A fast, simple, general architecture for path rendering on modern GPUs.
   * [Fast 2D rendering on GPU](https://raphlinus.github.io/rust/graphics/gpu/2020/06/13/fast-2d-rendering.html) (2020 June 13).
     "This is the architecture to beat."
   * [A sort-middle architecture for 2D graphics](https://raphlinus.github.io/rust/graphics/gpu/2020/06/12/sort-middle.html) (2020 June 12).
