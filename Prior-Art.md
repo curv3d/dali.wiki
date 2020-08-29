@@ -2,6 +2,9 @@
 * [Piet](https://github.com/linebender/piet-gpu) : A fast, simple, general architecture for path rendering on modern GPUs.
   * [Fast 2D rendering on GPU](https://raphlinus.github.io/rust/graphics/gpu/2020/06/13/fast-2d-rendering.html) (2020 June 13).
     "This is the architecture to beat."
+    * The architecture is derived from principles and is founded on a general pipeline. As much work as possible is offloaded to the GPU, which minimizes the risk of jank in UI rendering.
+    * The performance is *understandable*. Every cost in the pipeline has a reason. It has “performance smoothness;” there aren’t workloads where the performance degrades.
+    * "I am unaware of any published renderer with comparable performance"
   * [A sort-middle architecture for 2D graphics](https://raphlinus.github.io/rust/graphics/gpu/2020/06/12/sort-middle.html) (2020 June 12).
     [Additional notes](https://docs.google.com/document/d/1HNf5PDLz-uzNRIEDLt787J9GHYKKPb511JU6so3OadU).
     * "We’ve taken a pipeline originally designed for 3D rendering, and adapted it to 2D. The pipeline itself is quite general."
