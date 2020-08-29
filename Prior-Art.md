@@ -4,6 +4,7 @@
     "This is the architecture to beat."
   * [A sort-middle architecture for 2D graphics](https://raphlinus.github.io/rust/graphics/gpu/2020/06/12/sort-middle.html) (2020 June 12).
     [Additional notes](https://docs.google.com/document/d/1HNf5PDLz-uzNRIEDLt787J9GHYKKPb511JU6so3OadU).
+    * "We’ve taken a pipeline originally designed for 3D rendering, and adapted it to 2D. The pipeline itself is quite general."
   * [Piet-GPU progress report](https://raphlinus.github.io/rust/graphics/gpu/2020/06/01/piet-gpu-progress.html) (2020 June 1).
     New design using Vulkan.
   * [A Taste of GPU Compute](https://www.youtube.com/watch?v=eqkAaplKBc4)
